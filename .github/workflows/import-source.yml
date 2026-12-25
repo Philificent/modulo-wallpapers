@@ -1,0 +1,29 @@
+name: Import source
+on:
+  push:
+    paths:
+      - '.github/workflows/import-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack source archive
+        run: |
+          curl -fsSL "https://modulo-21fd0k.freebuff.site/modulo-source.tar.gz" -o /tmp/modulo-source.tar.gz
+          tar -xzf /tmp/modulo-source.tar.gz -C .
+      - name: Commit files
+        run: |
+          git config user.name "Modulo"
+          git config user.email "modulo@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Already up to date"
+          else
+            git commit -m "Import full Modulo source and assets"
+            git push
+          fi
