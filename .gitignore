@@ -1,0 +1,6 @@
+node_modules
+dist
+.refs
+.freebuff
+*.log
+.DS_Store
