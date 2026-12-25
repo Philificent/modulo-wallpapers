@@ -1,0 +1,20 @@
+{
+  "name": "modulo-backgrounds",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Wallpapers from pure math, rendered live with phoria2.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "phoria2": "1.17.0"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
